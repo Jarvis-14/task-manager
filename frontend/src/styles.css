@@ -1,0 +1,227 @@
+/* Design notes
+   - One column, left aligned, no card grid: a task list is a list, so dividers
+     do the structuring instead of boxes.
+   - System fonts only: nothing to download, so the production image stays small
+     and the app works offline. A serif heading gives it some character.
+   - Colour carries meaning: teal = actionable, grey = done, red = destructive,
+     and the footer dot shows cache hit (teal) vs database (amber). */
+:root {
+  --paper: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1c2733;
+  --muted: #667585;
+  --line: #d9dfe5;
+  --accent: #17697f;
+  --accent-ink: #ffffff;
+  --danger: #a93a2a;
+  --amber: #c98a1b;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.header h1 {
+  margin: 0;
+  font: 600 2.1rem/1.15 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  margin: 0.35rem 0 1.75rem;
+  color: var(--muted);
+}
+
+/* ---------- form ---------- */
+.task-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.task-form input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.task-form button {
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.task-form button:disabled {
+  background: #9fb7bf;
+  cursor: not-allowed;
+}
+
+/* ---------- list ---------- */
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.task-list:empty {
+  display: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.task:last-child {
+  border-bottom: 0;
+}
+
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task-main input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.task-title {
+  overflow-wrap: anywhere;
+}
+
+.task.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.delete {
+  padding: 0.25rem 0.5rem;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.delete:hover {
+  border-color: var(--danger);
+}
+
+/* ---------- states ---------- */
+.empty {
+  padding: 1.25rem 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--danger);
+  background: #fbeceb;
+  border: 1px solid #e8bdb8;
+  border-radius: var(--radius);
+}
+
+/* ---------- source indicator ---------- */
+.source {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.hit {
+  background: var(--accent);
+}
+
+.dot.miss {
+  background: var(--amber);
+}
+
+.link {
+  margin-left: auto;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+
+/* ---------- accessibility ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding-top: 2rem;
+  }
+  .task-form {
+    flex-direction: column;
+  }
+}

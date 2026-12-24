@@ -1,0 +1,20 @@
+{
+  "name": "task-manager-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for the Multi-service Task Manager (Express + PostgreSQL + Redis)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/migrate.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.13.1",
+    "redis": "^4.7.0"
+  }
+}
