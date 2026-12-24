@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -30,8 +30,25 @@ jobs:
           npm ci
           npm run build
 
-      - name: Build backend Docker image
-        run: docker build -t task-manager-backend:${{ github.sha }} ./backend
+      - name: Log in to Docker Hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build frontend Docker image
-        run: docker build -t task-manager-frontend:${{ github.sha }} ./frontend
+      - name: Build and push backend image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-backend:${{ github.sha }} -t ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-backend:latest ./backend
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-backend:${{ github.sha }}
+            docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-backend:latest
+          fi
+
+      - name: Build and push frontend image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-frontend:${{ github.sha }} -t ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-frontend:latest ./frontend
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-frontend:${{ github.sha }}
+            docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-manager-frontend:latest
+          fi
