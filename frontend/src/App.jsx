@@ -52,7 +52,7 @@ export default function App() {
   return (
     <main className="page">
       <header className="header">
-        <h1>Today's tasks</h1>
+        <h1>Today's tasks kanna</h1>
         <p className="summary" aria-live="polite">
           {loading
             ? 'Loading…'
