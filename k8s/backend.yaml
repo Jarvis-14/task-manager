@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: backend
-          image: task-manager-backend:latest
-          imagePullPolicy: IfNotPresent
+          image: pozhilantk/task-manager-backend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
           envFrom:

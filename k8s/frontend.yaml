@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: task-manager-frontend:latest
-          imagePullPolicy: IfNotPresent
+          image: pozhilantk/task-manager-frontend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
 ---

@@ -10,8 +10,8 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: migrate
-          image: task-manager-backend:latest
-          imagePullPolicy: IfNotPresent
+          image: pozhilantk/task-manager-backend:latest
+          imagePullPolicy: Always
           command: ["node", "src/migrate.js"]
           envFrom:
             - configMapRef:
